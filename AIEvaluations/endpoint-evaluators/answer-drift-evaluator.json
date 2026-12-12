@@ -1,0 +1,28 @@
+{
+  "display_name": "Contoso answer drift",
+  "description": "Cosine similarity between the response and the ground truth, using your own embedding model. Measures drift, not correctness.",
+  "categories": ["quality"],
+  "evaluator_type": "custom",
+  "supported_evaluation_levels": ["turn"],
+  "definition": {
+    "type": "endpoint",
+    "connection_name": "eval-answer-drift-endpoint",
+    "schema_version": "0.0.2",
+    "init_parameters": {
+      "type": "object",
+      "properties": {
+        "threshold": { "type": "number", "minimum": 0, "maximum": 1, "multipleOf": 0.01 },
+        "unrelated_below": { "type": "number", "minimum": 0, "maximum": 1, "multipleOf": 0.01 }
+      },
+      "required": ["threshold", "unrelated_below"]
+    },
+    "metrics": {
+      "score": {
+        "type": "continuous",
+        "min_value": 0.0,
+        "max_value": 1.0,
+        "desirable_direction": "increase"
+      }
+    }
+  }
+}

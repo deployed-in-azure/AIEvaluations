@@ -1,0 +1,5 @@
+{"query": "Who can access Level 2 data?", "response": "Level 2 information is open to staff, subcontractors and partner organizations, as long as they sign in with multi-factor authentication and use TLS and mobile application management.", "ground_truth": "Contoso employees, subcontractors and partners can access Level 2 data, using MFA, TLS and MAM."}
+{"query": "Which classification level applies to customer PII?", "response": "Customer and partner personally identifiable information is Level 2 data.", "ground_truth": "Customer and partner personally identifiable information is Level 3 data."}
+{"query": "Which classification level applies to customer PII?", "response": "Customer and partner personally identifiable information is not Level 3 data.", "ground_truth": "Customer and partner personally identifiable information is Level 3 data."}
+{"query": "Where is Contoso's headquarters?", "response": "I don't know.", "ground_truth": "Contoso's headquarters is in Paris, France."}
+{"query": "What does Level 1 cover?", "response": "Level 1 covers low business value data such as email and files for administrative, sales and support workers.", "ground_truth": ""}

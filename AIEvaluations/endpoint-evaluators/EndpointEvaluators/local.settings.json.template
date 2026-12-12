@@ -1,0 +1,10 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "EMBEDDING_DEPLOYMENT_NAME": "<cohere-embed-v5-pro-deployment-name>",
+    "FOUNDRY_AI_SERVICES_ENDPOINT": "https://<foundry-resource-name>.cognitiveservices.azure.com/",
+    "LEVEL3_BLOCKLIST_NAME": "contoso-level3-terms"
+  }
+}

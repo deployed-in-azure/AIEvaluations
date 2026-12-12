@@ -424,3 +424,8 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Visual Studio publish artifacts (specific to one publish profile and subscription)
+**/Properties/PublishProfiles/*.pubxml
+**/Properties/ServiceDependencies/
+**/Properties/serviceDependencies*.json

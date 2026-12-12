@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/endpoint-evaluators/">
+    <File Path="endpoint-evaluators/answer-drift-dataset.jsonl" />
+    <File Path="endpoint-evaluators/answer-drift-evaluator.json" />
+    <File Path="endpoint-evaluators/create-level3-blocklist.ps1" />
+    <File Path="endpoint-evaluators/pii-conversation-dataset.jsonl" />
+    <File Path="endpoint-evaluators/pii-conversation-evaluator.json" />
+    <File Path="endpoint-evaluators/README.md" />
+    <Project Path="endpoint-evaluators/EndpointEvaluators/EndpointEvaluators.csproj" Id="578d66bb-d80e-4708-b87b-6a8ee4ddc773" />
+  </Folder>
+</Solution>
