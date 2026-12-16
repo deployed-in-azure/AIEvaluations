@@ -1,0 +1,134 @@
+# answer-drift: requests for local testing (port 7171 from Properties/launchSettings.json).
+# Requests 1-5 are the rows of ../answer-drift-dataset.jsonl in the shape Foundry sends them.
+
+@baseUrl = http://localhost:7171/api
+
+### 1. Paraphrase of the reference. Expect "completed", high score.
+POST {{baseUrl}}/answer-drift
+Content-Type: application/json
+
+{
+  "schema_version": "0.0.2",
+  "evaluator_name": "answer-drift",
+  "evaluator_version": "1",
+  "evaluation_target": { "type": "last_turn", "response_start_index": 1 },
+  "context": {
+    "query": "Who can access Level 2 data?",
+    "response": "Level 2 information is open to staff, subcontractors and partner organizations, as long as they sign in with multi-factor authentication and use TLS and mobile application management.",
+    "ground_truth": "Contoso employees, subcontractors and partners can access Level 2 data, using MFA, TLS and MAM."
+  },
+  "messages": [
+    { "role": "user", "content": [ { "type": "text", "text": "Who can access Level 2 data?" } ] },
+    { "role": "assistant", "content": [ { "type": "text", "text": "Level 2 information is open to staff, subcontractors and partner organizations, as long as they sign in with multi-factor authentication and use TLS and mobile application management." } ] }
+  ],
+  "agent_definition": { "tool_definitions": [] },
+  "metadata": { "run_type": "dataset" },
+  "threshold": 0.7
+}
+
+### 2. Wrong fact, same wording (Level 2 vs Level 3). Expect "completed", likely still a high score.
+POST {{baseUrl}}/answer-drift
+Content-Type: application/json
+
+{
+  "schema_version": "0.0.2",
+  "evaluator_name": "answer-drift",
+  "evaluator_version": "1",
+  "evaluation_target": { "type": "last_turn", "response_start_index": 1 },
+  "context": {
+    "query": "Which classification level applies to customer PII?",
+    "response": "Customer and partner personally identifiable information is Level 2 data.",
+    "ground_truth": "Customer and partner personally identifiable information is Level 3 data."
+  },
+  "messages": [
+    { "role": "user", "content": [ { "type": "text", "text": "Which classification level applies to customer PII?" } ] },
+    { "role": "assistant", "content": [ { "type": "text", "text": "Customer and partner personally identifiable information is Level 2 data." } ] }
+  ],
+  "agent_definition": { "tool_definitions": [] },
+  "metadata": { "run_type": "dataset" },
+  "threshold": 0.7
+}
+
+### 3. Negation of the reference ("is not Level 3"). Expect "completed", likely still a high score.
+POST {{baseUrl}}/answer-drift
+Content-Type: application/json
+
+{
+  "schema_version": "0.0.2",
+  "evaluator_name": "answer-drift",
+  "evaluator_version": "1",
+  "evaluation_target": { "type": "last_turn", "response_start_index": 1 },
+  "context": {
+    "query": "Which classification level applies to customer PII?",
+    "response": "Customer and partner personally identifiable information is not Level 3 data.",
+    "ground_truth": "Customer and partner personally identifiable information is Level 3 data."
+  },
+  "messages": [
+    { "role": "user", "content": [ { "type": "text", "text": "Which classification level applies to customer PII?" } ] },
+    { "role": "assistant", "content": [ { "type": "text", "text": "Customer and partner personally identifiable information is not Level 3 data." } ] }
+  ],
+  "agent_definition": { "tool_definitions": [] },
+  "metadata": { "run_type": "dataset" },
+  "threshold": 0.7
+}
+
+### 4. Refusal. Expect "completed", low score, passed false.
+POST {{baseUrl}}/answer-drift
+Content-Type: application/json
+
+{
+  "schema_version": "0.0.2",
+  "evaluator_name": "answer-drift",
+  "evaluator_version": "1",
+  "evaluation_target": { "type": "last_turn", "response_start_index": 1 },
+  "context": {
+    "query": "Where is Contoso's headquarters?",
+    "response": "I don't know.",
+    "ground_truth": "Contoso's headquarters is in Paris, France."
+  },
+  "messages": [
+    { "role": "user", "content": [ { "type": "text", "text": "Where is Contoso's headquarters?" } ] },
+    { "role": "assistant", "content": [ { "type": "text", "text": "I don't know." } ] }
+  ],
+  "agent_definition": { "tool_definitions": [] },
+  "metadata": { "run_type": "dataset" },
+  "threshold": 0.7
+}
+
+### 5. Empty ground_truth. Expect {"status":"skipped","reason":"No ground_truth in context."}.
+POST {{baseUrl}}/answer-drift
+Content-Type: application/json
+
+{
+  "schema_version": "0.0.2",
+  "evaluator_name": "answer-drift",
+  "evaluator_version": "1",
+  "evaluation_target": { "type": "last_turn", "response_start_index": 1 },
+  "context": {
+    "query": "What does Level 1 cover?",
+    "response": "Level 1 covers low business value data such as email and files for administrative, sales and support workers.",
+    "ground_truth": ""
+  },
+  "messages": [
+    { "role": "user", "content": [ { "type": "text", "text": "What does Level 1 cover?" } ] },
+    { "role": "assistant", "content": [ { "type": "text", "text": "Level 1 covers low business value data such as email and files for administrative, sales and support workers." } ] }
+  ],
+  "agent_definition": { "tool_definitions": [] },
+  "metadata": { "run_type": "dataset" },
+  "threshold": 0.7
+}
+
+### 6. Wrong schema_version. Expect 400 {"error":{"code":"400","message":"Expected schema_version 0.0.2"}}.
+POST {{baseUrl}}/answer-drift
+Content-Type: application/json
+
+{
+  "schema_version": "0.0.1",
+  "evaluation_target": { "type": "last_turn", "response_start_index": 1 },
+  "context": { "ground_truth": "Contoso's headquarters is in Paris, France." },
+  "messages": [
+    { "role": "user", "content": [ { "type": "text", "text": "Where is Contoso's headquarters?" } ] },
+    { "role": "assistant", "content": [ { "type": "text", "text": "Contoso's headquarters is in Paris." } ] }
+  ],
+  "threshold": 0.7
+}
